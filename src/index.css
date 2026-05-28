@@ -1,0 +1,153 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f6f9;
+  margin: 0;
+}
+
+/* NAVBAR */
+nav {
+  background: #d32f2f;
+  padding: 15px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+nav button {
+  background: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav button:hover {
+  background: #000;
+  color: white;
+}
+
+/* CONTENEDOR */
+.container {
+  padding: 30px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card button {
+  margin-top: 10px;
+  background: #d32f2f;
+  color: white;
+  border: none;
+  padding: 8px;
+  width: 100%;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.card button:hover {
+  background: #9a0007;
+}
+
+/* BOTONES GENERALES */
+button {
+  cursor: pointer;
+}
+
+/* CARRITO */
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.cart-controls button {
+  margin: 0 5px;
+  padding: 5px 10px;
+}
+
+/* LOGIN */
+.login-box {
+  max-width: 300px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.login-box input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+
+/* DASHBOARD */
+.dashboard {
+  display: flex;
+}
+
+.sidebar {
+  width: 200px;
+  background: #1c1c1c;
+  color: white;
+  height: 100vh;
+  padding: 20px;
+}
+
+.sidebar p {
+  cursor: pointer;
+  margin: 10px 0;
+}
+
+.sidebar p:hover {
+  color: #ff5252;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+}
+
+.metrics {
+  display: flex;
+  gap: 15px;
+}
+
+.metric {
+  background: #ff7043;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  flex: 1;
+  text-align: center;
+}

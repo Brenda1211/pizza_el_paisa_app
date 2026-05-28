@@ -1,0 +1,95 @@
+services:
+
+  # ─────────────────────────────────────────────
+  # BASE DE DATOS — MariaDB
+  # ─────────────────────────────────────────────
+  db-server:
+    image: mariadb:latest
+    container_name: db-server
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: el_paisa_de_la_pizza
+      MYSQL_USER: pizza_user
+      MYSQL_PASSWORD: 1507
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+    networks:
+      - pizza-net
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ─────────────────────────────────────────────
+  # BACKEND — Flask API
+  # ─────────────────────────────────────────────
+  mi-api-flask:
+    build: ./backend
+    container_name: mi-api-flask
+    restart: always
+
+    environment:
+      DB_HOST: db-server
+      DB_PORT: 3306
+      DB_NAME: el_paisa_de_la_pizza
+      DB_USER: pizza_user
+      DB_PASSWORD: 1507
+
+    ports:
+      - "5000:5000"
+
+    depends_on:
+      db-server:
+        condition: service_healthy
+
+    networks:
+      - pizza-net
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  # ─────────────────────────────────────────────
+  # FRONTEND — React / Nginx
+  # ─────────────────────────────────────────────
+  mi-sitio-web:
+    build: ./frontend
+    container_name: mi-sitio-web
+    restart: always
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      mi-api-flask:
+        condition: service_healthy
+
+    networks:
+      - pizza-net
+
+# ─────────────────────────────────────────────
+# VOLÚMENES
+# ─────────────────────────────────────────────
+volumes:
+  db-data:
+
+# ─────────────────────────────────────────────
+# RED INTERNA
+# ─────────────────────────────────────────────
+networks:
+  pizza-net:
+    driver: bridge
